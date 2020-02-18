@@ -128,6 +128,8 @@ This problem that Python is *not* using the root certificates that come preinsta
 Explanation of the solution
 ---------------------------
 
+For a reason unknown to this author, Python is not using OSX' own certificates. Also, it seems like Python comes without certificates too. So first we need to get the certificates and then install them in the default openssl search path (since Python seems to be using openssl).
+ 
 References
 ----------
 
