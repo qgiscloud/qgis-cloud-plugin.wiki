@@ -1,3 +1,6 @@
+THIS IS CURRENTLY WORK IN PROGRESS - DON'T USE THESE INSTRUCTIONS JUST YET
+==========================================================================
+
 The problem
 -----------
 When trying to use the qgis-cloud-plugin on OSX, you can encounter the "certificate verify failed: unable to get local issuer certificate" error on OSX.
@@ -25,8 +28,7 @@ The output of the command should look similar to this:
 100 1764k  100 1764k    0     0  7204k      0 --:--:-- --:--:-- --:--:-- 7174k
 ```
 
-Install pip
------------
+### Install pip
 
 ```
 /Applications/QGIS3.4.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 get-pip.py
@@ -45,18 +47,19 @@ Collecting pip
   Downloading pip-20.0.2-py2.py3-none-any.whl (1.4 MB)
      |████████████████████████████████| 1.4 MB 2.5 MB/s
 Installing collected packages: pip
-  WARNING: The scripts pip, pip3 and pip3.7 are installed in '/Users/user/Library/Python/3.7/bin' which is not on PATH.
+  WARNING: The scripts pip, pip3 and pip3.7 are installed in '/Users/john/Library/Python/3.7/bin' which is not on PATH.
   Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
 Successfully installed pip-20.0.2
 ```
 
-Use pip to install certifi
---------------------------
+The path displayed above will contain your username. So instead of `john` you will see your own username. Please mark your username and replace `john` everywhere below with your own username.
+
+### Use pip to install certifi
 
 The `certifi` Python package contains a collection of certificates, that Python can use.
 
 ```
-/Users/user/Library/Python/3.7/bin/pip install certifi
+/Users/john/Library/Python/3.7/bin/pip install certifi
 ```
 
 The output of this command should look like this:
@@ -69,24 +72,17 @@ Installing collected packages: certifi
 Successfully installed certifi-2019.11.28
 ```
 
-Make the default certificate search path writable to the user
--------------------------------------------------------------
+### Make the default certificate search path writable to your user
 
 ```
-id -u -n
-```
-
-The output could be something like this:
-
-```
-John
-```
-
-That is your username. We'll use your username further below. You'll have to replace `John` below with the username that has been shown to **you**.
-
-
 sudo su
 mkdir -p /usr/local/etc/openssl
+chown john /usr/local/etc/openssl
+```
+
+Please replace `john` above with your own username.
+
+### Let
 
 Analysis of the problem
 -----------------------
