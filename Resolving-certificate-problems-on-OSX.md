@@ -2,7 +2,7 @@ The problem
 -----------
 When trying to use the qgis-cloud-plugin on OSX, you can encounter the "certificate verify failed: unable to get local issuer certificate" error on OSX.
 
-See the chapter "Security" for information about how security this solution is.
+See the chapter "Security" for information about how secure this solution is.
 
 Solution
 ---------
