@@ -109,6 +109,11 @@ It is important that the path shown in the line starting with `Dir:` is the same
 
 You should now be able to use the qgis-cloud-plugin from QGIS without errors.
 
+Testing
+-------
+
+If you encounter problems and you want to debug stuff yourself, then you can [...WIP...]
+
 Analysis of the problem
 -----------------------
 
