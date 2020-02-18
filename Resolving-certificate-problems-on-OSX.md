@@ -12,7 +12,7 @@ Launch OSX's `Terminal` application. You can do that by pressing the `cmd` and t
 
 The Terminal application should now launch. Write the commands below one by one inside the Terminal and followed by the enter key.
 
-### Get pip
+### Get the Python packet manager pip
 
 First we need to get pip:
 
@@ -54,7 +54,7 @@ Successfully installed pip-20.0.2
 
 The path displayed above will contain your username. So instead of `john` you will see your own username. Please mark your username and replace `john` everywhere below with your own username.
 
-### Use pip to install certifi
+### Use pip to install the `certifi` package
 
 The `certifi` Python package contains a collection of certificates, that Python can use.
 
@@ -82,7 +82,7 @@ chown john /usr/local/etc/openssl
 
 Please replace `john` above with your own username.
 
-### Let
+### Download 
 
 Analysis of the problem
 -----------------------
