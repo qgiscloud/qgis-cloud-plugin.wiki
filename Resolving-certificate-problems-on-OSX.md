@@ -112,7 +112,13 @@ You should now be able to use the qgis-cloud-plugin from QGIS without errors.
 Testing
 -------
 
-If you encounter problems and you want to debug stuff yourself, then you can [...WIP...]
+If you encounter problems and you want to debug stuff yourself, then you can use [this script](https://github.com/qgiscloud/qgis-cloud-plugin/blob/master/support/test_https_request_on_OSX.py). You launch the script like this:
+
+```
+/Applications/QGIS3.4.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 test_https_request_on_OSX.py
+```
+
+If everything is OK, then there should be no output. If your setup has problems, then you should see an error.
 
 Analysis of the problem
 -----------------------
