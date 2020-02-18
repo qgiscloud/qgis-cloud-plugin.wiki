@@ -1,0 +1,103 @@
+The problem
+-----------
+When trying to use the qgis-cloud-plugin on OSX, you can encounter the "certificate verify failed: unable to get local issuer certificate" error on OSX.
+
+Solution
+---------
+
+Launch OSX's `Terminal` application. You can do that by pressing the `cmd` and the `Space` key. Now type `Terminal`.
+
+The Terminal application should now launch. Write the commands below one by one inside the Terminal and followed by the enter key.
+
+### Get pip
+
+First we need to get pip:
+
+```
+curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+```
+
+The output of the command should look similar to this:
+
+```
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1764k  100 1764k    0     0  7204k      0 --:--:-- --:--:-- --:--:-- 7174k
+```
+
+Install pip
+-----------
+
+```
+/Applications/QGIS3.4.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 get-pip.py
+```
+
+The path above - `/Applications/QGIS3.4.app/` will depend on the QGIS Version you have downloaded. For the upcoming QGIS 3.10 release you will have to replace the above path with `/Applications/QGIS3.10.app/`. It also depends on where you have installed QGIS. If you have installed it in a different path then the given default path then you will have to adapt the above path accordingly.
+
+Executing the command should look similar to the following:
+
+```
+WARNING: pip is being invoked by an old script wrapper. This will fail in a future version of pip.
+Please see https://github.com/pypa/pip/issues/5599 for advice on fixing the underlying issue.
+To avoid this problem you can invoke Python with '-m pip' instead of running pip directly.
+Defaulting to user installation because normal site-packages is not writeable
+Collecting pip
+  Downloading pip-20.0.2-py2.py3-none-any.whl (1.4 MB)
+     |████████████████████████████████| 1.4 MB 2.5 MB/s
+Installing collected packages: pip
+  WARNING: The scripts pip, pip3 and pip3.7 are installed in '/Users/user/Library/Python/3.7/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed pip-20.0.2
+```
+
+Use pip to install certifi
+--------------------------
+
+The `certifi` Python package contains a collection of certificates, that Python can use.
+
+```
+/Users/user/Library/Python/3.7/bin/pip install certifi
+```
+
+The output of this command should look like this:
+
+```
+Defaulting to user installation because normal site-packages is not writeable
+Collecting certifi
+  Using cached certifi-2019.11.28-py2.py3-none-any.whl (156 kB)
+Installing collected packages: certifi
+Successfully installed certifi-2019.11.28
+```
+
+Make the default certificate search path writable to the user
+-------------------------------------------------------------
+
+```
+id -u -n
+```
+
+The output could be something like this:
+
+```
+John
+```
+
+That is your username. We'll use your username further below. You'll have to replace `John` below with the username that has been shown to **you**.
+
+
+sudo su
+mkdir -p /usr/local/etc/openssl
+
+Analysis of the problem
+-----------------------
+
+This problem that Python is *not* using the root certificates that come preinstalled with OSX. Python is using its own certificates. However in the places where Python is searching for certificates there are none.
+
+Explanation of the solution
+---------------------------
+
+References
+----------
+
+* Installation instructions taken from: https://pip.pypa.io/en/stable/installing/#installing-with-get-pip-py
+* 
