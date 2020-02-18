@@ -82,7 +82,35 @@ chown john /usr/local/etc/openssl
 
 Please replace `john` above with your own username.
 
-### Download 
+### Download script to link certificate package
+
+```
+curl https://raw.githubusercontent.com/qgiscloud/qgis-cloud-plugin/master/support/install_certificates_on_OSX.command -O
+```
+
+### Link `certifi` certificate package into search path
+
+Execute the downloaded script:
+
+```
+/Applications/QGIS3.4.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 install_certificates_on_OSX.command
+```
+
+The output should look like this:
+
+```
+Dir:  /usr/local/etc/openssl
+ -- removing any existing file or link
+ -- creating symlink to certifi certificate bundle
+ -- setting permissions
+ -- update complete
+```
+
+It is important that the path shown in the line starting with `Dir:` is the same as the path you have created with `mkdir` before. If it's not then you will have to adapt the commands in the corresponding installation step accordingly and reexecute them.
+
+### Done
+
+You should now be able to use the qgis-cloud-plugin from QGIS without errors.
 
 Analysis of the problem
 -----------------------
