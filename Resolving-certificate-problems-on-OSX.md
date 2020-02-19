@@ -122,6 +122,17 @@ If you encounter problems and you want to debug stuff yourself, then you can use
 
 If everything is OK, then there should be no output. If your setup has problems, then you should see an error.
 
+Security
+--------
+
+`certifi`'s SSL certificates package gets installed into `/usr/local/etc` which is a **system-wide** directory and **not** one for the installing user only. So the certificates installed in that directory will have an inpact on every application that has the same search path and is is compiled agains openssl (?) and on all users running those applications.
+
+The certificate belongs to the user, so if the user has security issues then that will impact all applications and all users as described before.
+
+Also in order to keep up with the changing set of root SSL certificates, you should regularily update the `certifi` package.
+
+It would be nice if the security properties of this solution could be improved upon, contributions are wellcome.
+
 Analysis of the problem
 -----------------------
 
@@ -131,15 +142,6 @@ Explanation of the solution
 ---------------------------
 
 For a reason unknown to this author, Python is not using OSX' own certificates. Also, it seems like Python comes without certificates too. So first we need to get the certificates and then install them in the default openssl search path (since Python seems to be using openssl).
-
-Security
---------
-
-`certifi`'s SSL certificates package gets installed into `/usr/local/etc` which is a **system-wide** directory and **not** one for the installing user only. So the certificates installed in that directory will have an inpact on every application that has the same search path and is is compiled agains openssl (?) and on all users running those applications.
-
-The certificate belongs to the user, so if the user has security issues then that will impact all applications and all users as described before.
-
-It would be nice if the security properties of this solution could be improved upon, contributions are wellcome.
 
 References
 ----------
