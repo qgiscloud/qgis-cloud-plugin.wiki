@@ -2,6 +2,8 @@ The problem
 -----------
 When trying to use the qgis-cloud-plugin on OSX, you can encounter the ["certificate verify failed: unable to get local issuer certificate" error on OSX](https://github.com/qgiscloud/qgis-cloud-plugin/issues/36).
 
+Before continuing with the rest of the text below, please first test if this https://github.com/qgis/QGIS-Mac-Packager/issues/32#issuecomment-671335928 fixes your problem. If it does then please report back to support@qgiscloud.com to let us know.
+
 See the chapter "Security" for information about how secure this solution is.
 
 Solution
